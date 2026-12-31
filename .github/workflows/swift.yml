@@ -1,57 +1,68 @@
 name: Build Aftervox for iPhone
-
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-
 permissions:
   contents: read
-
 jobs:
-  build:
+  iphone:
     runs-on: macos-15
-
+    timeout-minutes: 20
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Find Xcode project
+      - uses: actions/checkout@v4
+      - name: Restore folders for flat uploads
+        shell: bash
         run: |
-          find . -name "*.xcodeproj"
-
-      - name: Build Aftervox
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import shutil, json
+          project = Path("Aftervox.xcodeproj")
+          if not (project/"project.pbxproj").is_file():
+              schemes = project/"xcshareddata/xcschemes"
+              schemes.mkdir(parents=True,exist_ok=True)
+              shutil.copy2("project.pbxproj",project)
+              shutil.copy2("Aftervox.xcscheme",schemes)
+              app = Path("Aftervox")
+              assets = app/"Assets.xcassets"
+              assets.mkdir(parents=True,exist_ok=True)
+              Path("Checks").mkdir(exist_ok=True)
+              shutil.copy2("main.swift","Checks")
+              shutil.copy2("Info.plist",app)
+              for src in Path(".").glob("*.swift"):
+                  if src.name != "main.swift":
+                      shutil.copy2(src,app)
+              for meta in Path(".").glob("Contents*.json"):
+                  images = json.loads(meta.read_text()).get("images",[])
+                  folder = assets
+                  if images:
+                      name = images[0]["filename"]
+                      folder = assets/{"Icon.png":"AppIcon.appiconset","Mark.png":"Mark.imageset","Meadow.png":"Meadow.imageset"}[name]
+                      folder.mkdir(exist_ok=True)
+                      shutil.copy2(name,folder)
+                  shutil.copy2(meta,folder/"Contents.json")
+              if len(list(assets.rglob("Contents.json"))) != 4:
+                  raise SystemExit("Missing asset metadata. Check the four Contents JSON files.")
+              print("Rebuilt Aftervox Xcode folders.")
+          PYTHON
+      - name: Check Swift and build for a physical iPhone
+        shell: bash
         run: |
           set -euo pipefail
-
-          PROJECT=$(find . -name "Aftervox.xcodeproj" -print -quit)
-
-          if [ -z "$PROJECT" ]; then
-            echo "Aftervox.xcodeproj missing. Upload extracted source files."
-            exit 1
-          fi
-
-          xcodebuild \
-            -project "$PROJECT" \
-            -scheme Aftervox \
-            -configuration Release \
-            -destination "generic/platform=iOS" \
-            -derivedDataPath "$RUNNER_TEMP/build" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            build
-
-      - name: Create IPA
-        run: |
-          mkdir -p Payload
-
-          cp -R "$RUNNER_TEMP/build/Build/Products/Release-iphoneos/Aftervox.app" Payload/
-
-          zip -r Aftervox.ipa Payload
-
-      - name: Upload IPA
-        uses: actions/upload-artifact@v4
+          xcodebuild -version
+          swiftc Aftervox/Core.swift Checks/main.swift -o "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/check"
+          xcodebuild -project Aftervox.xcodeproj -scheme Aftervox -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/Aftervox.app"
+          test -x "$app/Aftervox"
+          xcrun lipo -verify_arch arm64 "$app/Aftervox"
+          mkdir Payload
+          ditto "$app" Payload/Aftervox.app
+          ditto -c -k --keepParent Payload Aftervox-unsigned.ipa
+          unzip -tq Aftervox-unsigned.ipa
+      - uses: actions/upload-artifact@v4
         with:
-          name: Aftervox-iOS
-          path: Aftervox.ipa
+          name: Aftervox-iPhone
+          path: Aftervox-unsigned.ipa
           if-no-files-found: error
+          retention-days: 3
