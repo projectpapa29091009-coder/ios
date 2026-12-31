@@ -55,7 +55,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
           app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/Aftervox.app"
           test -x "$app/Aftervox"
-          xcrun lipo -verify_arch arm64 "$app/Aftervox"
+          xcrun lipo "$app/Aftervox" -verify_arch arm64
           mkdir Payload
           ditto "$app" Payload/Aftervox.app
           ditto -c -k --keepParent Payload Aftervox-unsigned.ipa
