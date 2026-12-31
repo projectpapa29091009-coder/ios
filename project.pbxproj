@@ -1,0 +1,41 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
+F7F1F03B5D4E999BEE330084 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AftervoxApp.swift; sourceTree = "<group>"; };
+DB44C33D76E6F1CE37AEA64A = { isa = PBXBuildFile; fileRef = F7F1F03B5D4E999BEE330084; };
+E2EEA5DF4B345A7F8F9CB620 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Assistant.swift; sourceTree = "<group>"; };
+1611C662BC5EFC1945BB137A = { isa = PBXBuildFile; fileRef = E2EEA5DF4B345A7F8F9CB620; };
+737028A13441C1392BB7B182 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
+4AD7FF85391E41D66FBD067C = { isa = PBXBuildFile; fileRef = 737028A13441C1392BB7B182; };
+EB5BC23A4066DE266A572462 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core.swift; sourceTree = "<group>"; };
+327D94EAC74E1D0DB32BBE12 = { isa = PBXBuildFile; fileRef = EB5BC23A4066DE266A572462; };
+452DD7801481B6DCBE203458 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+A7C4CE9CBB25F269EE30D36B = { isa = PBXBuildFile; fileRef = 452DD7801481B6DCBE203458; };
+AEE7D3A992DE02210B4E44FF = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Network.swift; sourceTree = "<group>"; };
+495E178D3AA72329B0C3D345 = { isa = PBXBuildFile; fileRef = AEE7D3A992DE02210B4E44FF; };
+14044A13A41BC503DF73DF53 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViews.swift; sourceTree = "<group>"; };
+221765BF70E18C44590448FE = { isa = PBXBuildFile; fileRef = 14044A13A41BC503DF73DF53; };
+94583473ED68E2065C55C880 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+6A483D94B26B20FA07B3CE2C = { isa = PBXBuildFile; fileRef = 94583473ED68E2065C55C880; };
+91B0C263E7F578CAA54EF22C = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+FAE2D8907F468D12F1B9BD1E = { isa = PBXBuildFile; fileRef = 91B0C263E7F578CAA54EF22C; };
+994AECED7DAC49455FC13964 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Social.swift; sourceTree = "<group>"; };
+60CA8399290BFFAE8FC2039C = { isa = PBXBuildFile; fileRef = 994AECED7DAC49455FC13964; };
+28AAD1477D5182D66D4B03B3 = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+993A6F0DC816349E9715E5C7 = { isa = PBXBuildFile; fileRef = 28AAD1477D5182D66D4B03B3; };
+7B594B6DB375E1BF3F23CDD6 = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+38A007151ABE87CC01A5B6E9 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aftervox.app; sourceTree = BUILT_PRODUCTS_DIR; };
+DC76E9F0C0006E8F919E0C51 = { isa = PBXGroup; children = (64292B1C2B2E13EAD8788FC8,FBDC4F23F93125BBEEAE800C,);  sourceTree = "<group>"; };
+64292B1C2B2E13EAD8788FC8 = { isa = PBXGroup; children = (F7F1F03B5D4E999BEE330084,E2EEA5DF4B345A7F8F9CB620,737028A13441C1392BB7B182,EB5BC23A4066DE266A572462,452DD7801481B6DCBE203458,AEE7D3A992DE02210B4E44FF,14044A13A41BC503DF73DF53,94583473ED68E2065C55C880,91B0C263E7F578CAA54EF22C,994AECED7DAC49455FC13964,28AAD1477D5182D66D4B03B3,7B594B6DB375E1BF3F23CDD6,); path = Aftervox; sourceTree = "<group>"; };
+FBDC4F23F93125BBEEAE800C = { isa = PBXGroup; children = (38A007151ABE87CC01A5B6E9,); name = Products; sourceTree = "<group>"; };
+2EB56BE3C2D93CDAB0C52E67 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (DB44C33D76E6F1CE37AEA64A,1611C662BC5EFC1945BB137A,4AD7FF85391E41D66FBD067C,327D94EAC74E1D0DB32BBE12,A7C4CE9CBB25F269EE30D36B,495E178D3AA72329B0C3D345,221765BF70E18C44590448FE,6A483D94B26B20FA07B3CE2C,FAE2D8907F468D12F1B9BD1E,60CA8399290BFFAE8FC2039C,); runOnlyForDeploymentPostprocessing = 0; };
+AF39DD055C3EF8226FBE929D = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+87DF60DE337FB58864343E39 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (993A6F0DC816349E9715E5C7,); runOnlyForDeploymentPostprocessing = 0; };
+89E1FD6268CC0F221A2BE178 = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; SWIFT_STRICT_CONCURRENCY = minimal; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ENABLE_TESTABILITY = YES; }; name = Debug; };
+E6DE6C99132752C914FEF632 = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; SWIFT_STRICT_CONCURRENCY = minimal; SWIFT_COMPILATION_MODE = wholemodule; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; }; name = Release; };
+65F43380A7FDA05CA228D639 = { isa = XCConfigurationList; buildConfigurations = (89E1FD6268CC0F221A2BE178,E6DE6C99132752C914FEF632,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+7082CC0B6FC1282FCEABD07A = { isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = app.aftervox.ios; INFOPLIST_FILE = Aftervox/Info.plist; GENERATE_INFOPLIST_FILE = NO; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1,2"; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0.0; SUPPORTS_MACCATALYST = NO; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ENABLE_TESTABILITY = YES; }; name = Debug; };
+639A7CA24D39909E713B47F7 = { isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = app.aftervox.ios; INFOPLIST_FILE = Aftervox/Info.plist; GENERATE_INFOPLIST_FILE = NO; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1,2"; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0.0; SUPPORTS_MACCATALYST = NO; SWIFT_COMPILATION_MODE = wholemodule; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; }; name = Release; };
+F5B252E79B5260B7FAA19738 = { isa = XCConfigurationList; buildConfigurations = (7082CC0B6FC1282FCEABD07A,639A7CA24D39909E713B47F7,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+0E8A3AD980EC179856012B7E = { isa = PBXNativeTarget; buildConfigurationList = F5B252E79B5260B7FAA19738; buildPhases = (2EB56BE3C2D93CDAB0C52E67,AF39DD055C3EF8226FBE929D,87DF60DE337FB58864343E39,); buildRules = (); dependencies = (); name = Aftervox; productName = Aftervox; productReference = 38A007151ABE87CC01A5B6E9; productType = "com.apple.product-type.application"; };
+98F54143AB4E86B28C3AFEE0 = { isa = PBXProject; attributes = { LastUpgradeCheck = 1600; }; buildConfigurationList = 65F43380A7FDA05CA228D639; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en,Base); mainGroup = DC76E9F0C0006E8F919E0C51; productRefGroup = FBDC4F23F93125BBEEAE800C; projectDirPath = ""; projectRoot = ""; targets = (0E8A3AD980EC179856012B7E,); };
+}; rootObject = 98F54143AB4E86B28C3AFEE0; }

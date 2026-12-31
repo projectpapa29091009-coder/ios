@@ -1,0 +1,34 @@
+name: Build Aftervox for iPhone
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Swift and build for a physical iPhone
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          swiftc Aftervox/Core.swift Checks/main.swift -o "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/check"
+          xcodebuild -project Aftervox.xcodeproj -scheme Aftervox -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/Aftervox.app"
+          test -x "$app/Aftervox"
+          xcrun lipo -verify_arch arm64 "$app/Aftervox"
+          mkdir Payload
+          ditto "$app" Payload/Aftervox.app
+          ditto -c -k --keepParent Payload Aftervox-unsigned.ipa
+          unzip -tq Aftervox-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aftervox-iPhone
+          path: Aftervox-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 3

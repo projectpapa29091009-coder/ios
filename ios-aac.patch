@@ -1,0 +1,46 @@
+--- a/lib/music/api.ts
++++ b/lib/music/api.ts
+@@ -170,18 +170,18 @@
+ const cooldown = new Map<string, number>();
+ const selectedFormats = new Map<string, { host: string; format: string; expires: number }>();
+ 
+-function openLavalinkAudio(id: string) {
+-  const preferred = process.env.LAVALINK_STREAM_ITAG?.trim() || "";
++function openLavalinkAudio(id: string, nativeAAC = false) {
++  const preferred = nativeAAC ? "140" : process.env.LAVALINK_STREAM_ITAG?.trim() || "";
+   if (preferred && !/^\d{1,4}$/.test(preferred)) throw new AccountError("Check the music stream format configuration.", 503);
+   const primary = musicConfig(), backup = musicConfig(true);
+   if (!primary) throw new AccountError("Music is temporarily unavailable.", 503, "music_setup");
+   const nodes = backup && backup.url !== primary.url ? [primary, backup] : [primary];
+-  const key = nodes.map(node => node.url).join("|") + ":" + id + ":" + (preferred || "auto");
++  const key = nodes.map(node => node.url).join("|") + ":" + id + ":" + (preferred || "auto") + (nativeAAC ? ":ios" : "");
+   const opener = async (signal: AbortSignal, range?: string) => {
+     const previous = selectedFormats.get(key);
+     const pinned = previous && previous.expires > Date.now() ? previous : undefined;
+     const resume = range && !range.startsWith("bytes=0-");
+-    const formats = [...new Set([pinned?.format ?? preferred, preferred, "", "140", "251"])];
++    const formats = nativeAAC ? [...new Set([pinned?.format ?? "140", "140", "139"])] : [...new Set([pinned?.format ?? preferred, preferred, "", "140", "251"])];
+     const order = [...nodes].sort((a,b) => {
+       const rank = (url: string) => (cooldown.get(url) ?? 0) > Date.now() ? 2 : url === pinned?.host ? 0 : 1;
+       return rank(a.url) - rank(b.url);
+@@ -211,6 +211,10 @@
+         }
+         if (range && response.status === 416) return response;
+         const audio = await normalizeAudio(response, range);
++        if (nativeAAC && audio && audio.headers.get("content-type")?.split(";")[0] !== "audio/mp4") {
++          await audio.body?.cancel();
++          continue;
++        }
+         if (audio) {
+           if (selectedFormats.size >= 500) selectedFormats.delete(selectedFormats.keys().next().value!);
+           cooldown.delete(node.url);
+@@ -245,7 +249,8 @@
+ 
+ async function browserStream(request: Request, id: string, release: () => void, _jamGuest = false) {
+   try {
+-    const { key, opener } = openLavalinkAudio(id);
++    const nativeAAC = new URL(request.url).searchParams.get("audio") === "aac";
++    const { key, opener } = openLavalinkAudio(id, nativeAAC);
+     const rangeHeader = request.headers.get("range");
+     const cached = audioCache.peek(key);
+     if (cached) return cachedAudioResponse(cached, rangeHeader);
